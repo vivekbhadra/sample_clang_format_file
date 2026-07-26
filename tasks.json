@@ -1,0 +1,101 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "C++26: Build active file",
+            "type": "cppbuild",
+            "command": "/opt/gcc-16.1/bin/g++",
+            "args": [
+                "-std=c++26",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Wconversion",
+                "-Wshadow",
+                "-g3",
+                "-O0",
+                "-fdiagnostics-color=always",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}",
+                "-lPocoJSON",
+                "-lPocoFoundation"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "clear": true,
+                "echo": true,
+                "focus": false,
+                "panel": "shared",
+                "reveal": "always"
+            },
+            "detail": "Build the active C++26 source file with GCC 16.1, strict warnings and Poco JSON."
+        },
+        {
+            "label": "C++17: Build active file",
+            "type": "cppbuild",
+            "command": "/usr/bin/g++",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-Wconversion",
+                "-Wshadow",
+                "-g3",
+                "-O0",
+                "-fdiagnostics-color=always",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}",
+                "-lPocoJSON",
+                "-lPocoFoundation"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "clear": true,
+                "echo": true,
+                "focus": false,
+                "panel": "shared",
+                "reveal": "always"
+            },
+            "detail": "Build the active manual C++17 source file with strict warnings and Poco JSON."
+        },
+        {
+            "label": "C++: Format active file",
+            "type": "process",
+            "command": "clang-format",
+            "args": [
+                "-i",
+                "-style=file",
+                "${file}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "clear": true,
+                "echo": true,
+                "focus": false,
+                "panel": "shared",
+                "reveal": "silent"
+            },
+            "detail": "Format the active source file using the workspace .clang-format configuration."
+        }
+    ]
+}
